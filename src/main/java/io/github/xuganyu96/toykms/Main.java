@@ -1,14 +1,23 @@
 package io.github.xuganyu96.toykms;
 
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import jakarta.annotation.PostConstruct;
 
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
+
+@Component
 class UserGroup {
     String groupId;
 
-    UserGroup(String id) {
-        this.groupId = id;
+    UserGroup() {
+        this.groupId = null;
+    }
+
+    @PostConstruct
+    void setGroupId() {
+        this.groupId = "admin";
     }
 
     @Override
@@ -17,13 +26,14 @@ class UserGroup {
     }
 }
 
+@Component
 class User {
     UserGroup userGroup;
     String username;
 
-    User(String name, UserGroup userGroup) {
-        this.username = name;
-        this.userGroup = userGroup;
+    User(UserGroup group) {
+        this.username = null;
+        this.userGroup = group;
     }
 
     @Override
@@ -33,24 +43,14 @@ class User {
 }
 
 @Configuration
+@ComponentScan("io.github.xuganyu96.toykms")
 class ApplicationConfig {
-    @Bean
-    UserGroup adminGroup() {
-        UserGroup group = new UserGroup("admin");
-        return group;
-    }
-
-    @Bean
-    User root(UserGroup adminGroup) {
-        User root = new User("root", adminGroup);
-        return root;
-    }
-
 }
 
 public class Main {
     public static void main(String[] args) {
-        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(ApplicationConfig.class)) {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(
+                ApplicationConfig.class)) {
             User root = context.getBean(User.class);
             UserGroup adminGroup = context.getBean(UserGroup.class);
             System.out.println(root);
