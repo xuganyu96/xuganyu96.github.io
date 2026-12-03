@@ -20,15 +20,12 @@
   <build>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
-        <version>3.5.1</version>
+        <!-- mvn exec:java <class path> -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
         <configuration>
-          <archive>
-            <manifest>
-              <mainClass>org.example.toykms.Main</mainClass>
-            </manifest>
-          </archive>
+          <mainClass>io.github.xuganyu96.toykms.Main</mainClass>
         </configuration>
       </plugin>
     </plugins>
